@@ -3,15 +3,24 @@
 <head>
 <meta charset="utf-8">
 <meta name="theme-color" content="#0b0422">
+<script>(function(){var t=null;try{t=localStorage.getItem('theme')}catch(e){}if(t!=='light'&&t!=='dark'){t=window.matchMedia&&matchMedia('(prefers-color-scheme: light)').matches?'light':'dark'}document.documentElement.setAttribute('data-theme',t)})();</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Player One – Portfolio</title>
+<title>Avishouray Raj – Portfolio</title>
+<meta name="description" content="Avishouray Raj: B.Tech CSE student building full-stack web apps, applied AI/ML and robotic software. Projects, skills and a playable bonus level.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Avishouray Raj – Portfolio">
+<meta property="og:description" content="Full-stack dev · Applied AI/ML · Robotic software engineering. Press start to explore.">
+<meta name="twitter:card" content="summary">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%91%BE%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet">
 <style>
 :root{
   --bg:#0b0422; --fg:#f6ecff; --mute:#b8a2e8; --ink:#14062e;
-  --a:#ff3df0; --b:#19f4ff; --c:#b6ff00; --y:#fff200;
+  --a:#ff3df0; --b:#19f4ff; --c:#b6ff00; --y:#fff200; --bt:#19f4ff; --ct:#b6ff00;
   --font-d:'Press Start 2P','Courier New',monospace;
   --font-b:'VT323','Courier New',monospace;
   color-scheme:dark;
@@ -19,7 +28,9 @@
   padding-top:env(safe-area-inset-top,0px);
   padding-bottom:env(safe-area-inset-bottom,0px);
 }
-html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 52px);scroll-behavior:smooth;-webkit-text-size-adjust:100%;text-size-adjust:100%;overflow-x:hidden}
+html,body{-webkit-tap-highlight-color:transparent}
+button,a,.btn,.tab,.power{touch-action:manipulation}
 *,*::before,*::after{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--font-b);font-size:24px;line-height:1.25;overflow-x:hidden;
   background-image:radial-gradient(var(--fg) 1px,transparent 1px);background-size:16px 16px;background-position:0 0}
@@ -66,7 +77,7 @@ section{padding:72px 0;background:var(--bg);border-top:6px solid var(--fg)}
 /* Hero */
 .hero{min-height:100svh;display:flex;align-items:center;padding:96px 0 56px;border-top:0}
 .hero small{font-family:var(--font-d);font-size:11px;display:block;margin-bottom:22px}
-.hero h1{font-size:clamp(34px,11vw,92px);text-shadow:6px 6px 0 var(--mute);word-break:break-word}
+.hero h1{font-size:clamp(20px,7.6vw,92px);text-shadow:6px 6px 0 var(--mute);overflow-wrap:normal}
 .hero p{max-width:30ch;font-size:30px;margin:28px 0 34px}
 .sprite{display:block;margin-bottom:26px;image-rendering:pixelated;animation:bob 1.2s steps(2) infinite}
 @keyframes bob{50%{transform:translateY(-8px)}}
@@ -261,10 +272,10 @@ footer{background:var(--ink)}
 /* hero */
 .hero{position:relative;overflow:hidden;background:linear-gradient(180deg,transparent 30%,color-mix(in srgb,var(--a) 18%,transparent))}
 .hero .wrap{position:relative;z-index:1}
-.hero small{color:var(--b);text-shadow:0 0 10px var(--b)}
+.hero small{color:var(--bt);text-shadow:0 0 10px var(--bt)}
 .hero h1{text-shadow:4px 4px 0 var(--b),8px 8px 0 #14062e,0 0 34px color-mix(in srgb,var(--a) 70%,transparent);animation:neon 6s infinite}
 @keyframes neon{0%,90%,100%{opacity:1}91%{opacity:.8}92%{opacity:1}94%{opacity:.55}95%{opacity:1}96%{opacity:.7}97%{opacity:1}}
-.caret{display:inline-block;width:0;overflow:visible;color:var(--c)}
+.caret{display:inline-block;width:0;overflow:visible;color:var(--ct)}
 .caret i{font-style:normal;animation:blink .8s steps(1) infinite;margin-left:2px}
 .deco{position:absolute;inset:0;z-index:0;pointer-events:none;overflow:hidden}
 .sun-wrap{position:absolute;right:5%;top:16%;width:min(36vw,360px);aspect-ratio:1;filter:drop-shadow(0 0 40px color-mix(in srgb,var(--a) 65%,transparent));animation:sunbob 6s ease-in-out infinite}
@@ -286,7 +297,7 @@ footer{background:var(--ink)}
 .inv .c0{color:var(--c)}.inv .c1{color:var(--b)}.inv .c2{color:var(--a)}
 @keyframes march{0%{transform:translate(0,0)}12%{transform:translate(14px,0)}25%{transform:translate(28px,0)}37%{transform:translate(42px,0)}50%{transform:translate(42px,18px)}62%{transform:translate(28px,18px)}75%{transform:translate(14px,18px)}87%{transform:translate(0,18px)}100%{transform:translate(0,0)}}
 @keyframes wig{50%{transform:translateY(2px)}}
-.cue{position:absolute;left:50%;bottom:18px;transform:translateX(-50%);z-index:2;font-family:var(--font-d);font-size:10px;color:var(--b);text-shadow:0 0 8px var(--b);animation:cue 1.2s steps(2) infinite}
+.cue{position:absolute;left:50%;bottom:18px;transform:translateX(-50%);z-index:2;font-family:var(--font-d);font-size:10px;color:var(--bt);text-shadow:0 0 8px var(--bt);animation:cue 1.2s steps(2) infinite}
 @keyframes cue{50%{transform:translate(-50%,6px)}}
 @media(max-width:700px){.sun-wrap{width:46vw;right:-6%;top:8%;opacity:.55}.inv{display:none}}
 
@@ -363,6 +374,85 @@ h2{color:var(--fg);text-shadow:0 0 22px color-mix(in srgb,var(--b) 35%,transpare
   .hero h1,.sun-wrap,.hero::after,.inv,.inv .iv,.cue,.plat::after,.cr svg .arm-f,.cr svg .eyes,.cr svg .ant,.cr svg .led1,.cr svg .led2,.cr svg .led3,.cr.ctrl svg.ctl,.pet .prop,.pet .th,.pet .eyes2,.caret i{animation:none}
   .toast{animation:none}.pop{animation:none;opacity:1}
 }
+
+/* ================= EXTRA: content blocks ================= */
+.box p{margin:0 0 14px}
+.stats{margin:18px 0 0;display:grid;gap:12px}
+.stats div{border-top:3px dashed var(--mute);padding-top:10px}
+.stats dt{font-family:var(--font-d);font-size:10px;color:var(--ct);margin-bottom:8px;line-height:1.5}
+.stats dd{margin:0;font-size:24px;line-height:1.2}
+.level .lock{font-family:var(--font-d);font-size:12px}
+.level.locked{border-style:dashed}
+.level.locked .stars{opacity:.5}
+.level a{display:inline-block;padding:6px 0}
+
+/* ================= MOBILE ================= */
+@media(max-width:700px){
+  body{font-size:22px}
+  .wrap{padding:0 16px}
+  section{padding:52px 0}
+  .hero{padding:84px 0 64px}
+  .hero p{font-size:24px;max-width:100%;margin:22px 0 28px}
+  .hero small{font-size:9px;line-height:1.6}
+  .marq{font-size:9px}
+  .sub{font-size:23px}
+  .hud{font-size:9px;gap:8px;padding:6px 10px}
+  .hud .sw{font-size:10px;padding:4px 6px}
+  .btn{font-size:12px;padding:16px 16px;box-shadow:4px 4px 0 var(--b)}
+  .contact .btn{display:block;margin:14px auto;max-width:300px;box-shadow:4px 4px 0 var(--a)}
+  .level{padding:16px;box-shadow:6px 6px 0 var(--a)!important}
+  .level:nth-child(3n+2){box-shadow:6px 6px 0 var(--b)!important}
+  .level:nth-child(3n){box-shadow:6px 6px 0 var(--c)!important}
+  .tag{font-size:20px;padding:1px 8px}
+  .levels{gap:22px}
+  .box{font-size:23px;padding:16px;box-shadow:6px 6px 0 var(--b)}
+  .stats dd{font-size:22px}
+  .power{padding:14px 6px 12px}
+  .power b{font-size:9px}
+  .power .ico{font-size:36px}
+  .powers{gap:14px}
+  .stage{box-shadow:5px 5px 0 var(--b)}
+  .tabs{gap:10px}
+  .pad{gap:8px}
+  .pad .btn{padding:22px 4px;font-size:14px;min-height:64px}
+  .toast{max-width:92vw;white-space:normal;text-align:center;line-height:1.5}
+  footer{font-size:8px}
+  .cue{font-size:8px}
+}
+@media(max-width:380px){
+  .hero p{font-size:23px}
+  .powers{gap:10px}
+  .power b{font-size:8px}
+  .lv{font-size:10px}
+}
+/* landscape phones: don't force a full-height hero */
+@media(max-height:480px) and (orientation:landscape){
+  .hero{min-height:auto;padding:76px 0 56px}
+}
+
+/* ================= LIGHT MODE ================= */
+.hud #thm{font-size:inherit;letter-spacing:0;white-space:nowrap}
+:root[data-theme="light"]{
+  --bg:#fff4fb; --fg:#1b0a3f; --mute:#5b3fa0; --ink:#14062e;
+  --a:#e0189f; --b:#13c6dc; --c:#9be000; --y:#ffd800;
+  --bt:#006f88; --ct:#3f7a00;
+  color-scheme:light;
+}
+:root[data-theme="light"] body{background-image:radial-gradient(color-mix(in srgb,var(--a) 22%,transparent) 1px,transparent 1px)}
+:root[data-theme="light"] body::after{opacity:.035}
+:root[data-theme="light"] .hero small,:root[data-theme="light"] .cue{text-shadow:none}
+:root[data-theme="light"] .hud{--bg:#19f4ff;color:#19f4ff}
+:root[data-theme="light"] .hero h1{text-shadow:3px 3px 0 var(--ink)}
+:root[data-theme="light"] h2{text-shadow:none}
+:root[data-theme="light"] .sun-wrap{opacity:.9}
+:root[data-theme="light"] .inv{opacity:.4}
+:root[data-theme="light"] .contact{color:#fff}
+:root[data-theme="light"] .contact h2,:root[data-theme="light"] .counter b{color:#b6ff00}
+:root[data-theme="light"] footer{color:#f6ecff}
+:root[data-theme="light"] .level::before{background:linear-gradient(115deg,transparent 40%,rgba(255,255,255,.5) 50%,transparent 60%)}
+:root[data-theme="light"] .cglow{mix-blend-mode:multiply;opacity:.35!important}
+:root[data-theme="light"] .over{background:color-mix(in srgb,var(--bg) 82%,transparent)}
+:root[data-theme="light"] .photo .pic{background:var(--b)}
 </style>
 </head>
 <body>
@@ -370,6 +460,7 @@ h2{color:var(--fg);text-shadow:0 0 22px color-mix(in srgb,var(--b) 35%,transpare
 <div class="hud" aria-hidden="false">
   <span id="hudScore">SCORE 000000</span>
   <div class="bar" role="progressbar" aria-label="Scroll progress"><i id="prog"></i></div>
+  <button id="thm" type="button"></button>
   <button id="snd" class="sw" role="switch" aria-checked="false" aria-label="Sound effects"><span aria-hidden="true">SFX</span><i></i></button>
 </div>
 
@@ -454,7 +545,7 @@ window.FX = (() => {
   let run = false, last = 0;
   function frame(now) {
     const dt = Math.min(50, now - last) / 16.67; last = now;
-    g.clearRect(0, 0, W, H); g.globalCompositeOperation = 'lighter';
+    g.clearRect(0, 0, W, H); g.globalCompositeOperation = document.documentElement.getAttribute('data-theme') === 'light' ? 'source-over' : 'lighter';
     const sx = scrollX, sy = scrollY;
     for (let i = P.length - 1; i >= 0; i--) {
       const p = P[i]; p.t += dt * 16.67;
@@ -521,46 +612,56 @@ window.SFX = (() => {
 <script>
 /* ============ EDIT YOUR CONTENT HERE ============ */
 const CONFIG = {
-  kicker: "PLAYER 1 READY",
+  kicker: "PLAYER 1 READY · NEW DELHI, IN",
   name: "AVISHOURAY RAJ",
-  tagline: "Designer & developer building bold, playful things for the web.",
+  tagline: "Full-stack dev, applied AI/ML and robotic software engineering.",
   startText: "PRESS START",
-  marquee: "★ WELCOME TO MY HOMEPAGE ★ BEST VIEWED ON ANY SCREEN ★ NOW ACCEPTING NEW QUESTS ★",
+  marquee: "★ B.TECH CSE · CLASS OF 2027 ★ FULL-STACK ★ APPLIED AI/ML ★ ROBOTIC SOFTWARE ★ NOW ACCEPTING NEW QUESTS ★",
   visitors: 1337,
 
   levelsTitle: "SELECT LEVEL",
-  levelsSub: "Four projects. Each one beaten, polished and shipped.",
+  levelsSub: "Real builds from my GitHub, plus one level still loading.",
   levels: [
-    { title: "Pixel Pantry", desc: "A recipe app that turns what is in your fridge into dinner.", tags: ["React", "Design", "iOS"], stars: 3, link: "#", linkText: "PLAY LEVEL" },
-    { title: "Tiny Tides", desc: "A weather widget with hand-drawn animated skies.", tags: ["SVG", "Animation"], stars: 3, link: "#", linkText: "PLAY LEVEL" },
-    { title: "Co-op Calendar", desc: "Shared scheduling for teams that hate meetings.", tags: ["Next.js", "Postgres"], stars: 2, link: "#", linkText: "PLAY LEVEL" },
-    { title: "Boss Rush Docs", desc: "A docs site that people actually enjoy reading.", tags: ["MDX", "Systems"], stars: 3, link: "#", linkText: "PLAY LEVEL" }
+    { title: "SymptoSphere", desc: "ML-based disease prediction. Pick your symptoms and an end-to-end pipeline returns the likely conditions.", tags: ["Python", "ML", "Data Analysis"], stars: 3, link: "https://github.com/notcoolavi/SymptoSphere", linkText: "VIEW CODE" },
+    { title: "AIAA Platform", desc: "A web platform built around clean UI/UX and a responsive, maintainable front-end architecture.", tags: ["HTML", "CSS", "JavaScript", "Responsive"], stars: 3, link: "https://github.com/notcoolavi/AIAA-Platform", linkText: "VIEW CODE" },
+    { title: "Chirp Relay", desc: "A real-time chat app on sockets: instant two-way messaging with event-driven handling and low latency.", tags: ["Sockets", "Networking", "Real-time"], stars: 2, link: "https://github.com/notcoolavi?tab=repositories", linkText: "SEE REPOS" },
+    { title: "Player One Portfolio", desc: "This very site: a playable portfolio with a pixel pilot, a platformer and a bike game. No frameworks.", tags: ["JavaScript", "Canvas", "CSS"], stars: 3, link: "#play", linkText: "PLAY BONUS LEVEL" },
+    { title: "Robo Quest", desc: "Next up: a robotics software project mixing control logic and embedded basics.", tags: ["Robotics", "C++", "Embedded"], stars: 0, locked: true }
   ],
 
   powerTitle: "POWER-UPS",
   powerSub: "Tap a power-up to collect it.",
   powers: [
-    { icon: "★", name: "UI DESIGN", level: 5 },
-    { icon: "⚡", name: "JAVASCRIPT", level: 5 },
-    { icon: "♥", name: "REACT", level: 4 },
-    { icon: "✦", name: "MOTION", level: 4 },
-    { icon: "◆", name: "CSS", level: 5 },
-    { icon: "☗", name: "NODE", level: 3 },
-    { icon: "✚", name: "ACCESS-IBILITY", level: 4 },
-    { icon: "☼", name: "FIGMA", level: 5 }
+    { icon: "★", name: "PYTHON", level: 4 },
+    { icon: "⚡", name: "JAVASCRIPT", level: 4 },
+    { icon: "♥", name: "REACT / NEXT", level: 3 },
+    { icon: "✦", name: "ML / DL", level: 3 },
+    { icon: "◆", name: "C / C++", level: 3 },
+    { icon: "☗", name: "NODE + APIS", level: 3 },
+    { icon: "✚", name: "JAVA + SQL", level: 3 },
+    { icon: "☼", name: "ROBOTICS", level: 2 }
   ],
 
   aboutTitle: "PLAYER STATS",
-  photo: "",            // paste an image data URI here (remote image links are blocked on published pages)
+  photo: "",            // paste an image data URI here to show your photo by default
   photoAlt: "Portrait of Avishouray Raj",
   photoHint: "TAP TO ADD YOUR PHOTO",
   photoCaption: "PLAYER 1",
-  aboutText: "I’m Avishouray, a designer who codes. Seven years of making interfaces feel fun, fast and clear. Currently open to new quests.",
+  about: [
+    "I’m Avishouray, a B.Tech Computer Science student (class of 2027) building hands-on experience in full-stack development, applied AI/ML and robotic software engineering.",
+    "I work in Python, C, C++, Java, SQL and JavaScript, and I like shipping real things, from web platforms to systems-level code. I also train and evaluate AI models as a freelancer, and I’m always learning through project-driven work."
+  ],
+  stats: [
+    ["EDUCATION", "B.Tech CSE · GGSIPU · CGPA 7.9 / 10"],
+    ["SIDE QUEST", "Freelance AI model trainer"],
+    ["ACHIEVEMENTS", "★ 2nd place, college hackathon · ★ 2nd prize, All India Open Challenge (roller skating)"],
+    ["OFF-DUTY", "Guitar (6-year degree) · Roller skating · Football"]
+  ],
 
   playTitle: "BONUS LEVEL",
   playSub: "Grab the coins, stomp the blobs, reach the flag.",
   playIntro: "READY, PLAYER?",
-  playHint: "Keyboard: arrows or A/D to move, space to jump.",
+  playHint: "Keyboard: arrows or A/D to move, space to jump. On phones, use the buttons.",
   playStart: "▶ PLAY",
   playAgain: "PLAY AGAIN",
   playWin: "LEVEL CLEAR!",
@@ -592,16 +693,16 @@ const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':
 
 ["kicker","name","tagline","startText","levelsTitle","levelsSub","powerTitle","powerSub","aboutTitle","contactTitle","contactSub","footer"]
   .forEach(k => $(k).textContent = C[k]);
-$("aboutText").textContent = C.aboutText;
+$("aboutText").innerHTML = C.about.map(t => `<p>${esc(t)}</p>`).join("") + `<dl class="stats">${C.stats.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join("")}</dl>`;
 document.title = C.name + " – Portfolio";
 
 $("levelList").innerHTML = C.levels.map((l, i) => `
-  <article class="level rv">
+  <article class="level rv${l.locked ? " locked" : ""}">
     <div class="lv"><span>LEVEL ${i + 1}</span><span class="stars" aria-label="${l.stars} of 3 stars">${"★".repeat(l.stars)}${"☆".repeat(3 - l.stars)}</span></div>
     <h3>${esc(l.title)}</h3>
     <p>${esc(l.desc)}</p>
     <div class="tags">${l.tags.map(t => `<span class="tag">${esc(t)}</span>`).join("")}</div>
-    <a href="${esc(l.link)}">${esc(l.linkText)} ▶</a>
+    ${l.locked ? `<span class="lock"><span class="blink">🔒</span> LOADING...</span>` : `<a href="${esc(l.link)}"${/^https?:/.test(l.link) ? ' target="_blank" rel="noopener noreferrer"' : ""}>${esc(l.linkText)} ▶</a>`}
   </article>`).join("");
 
 $("powerList").innerHTML = C.powers.map(p => `
@@ -611,7 +712,7 @@ $("powerList").innerHTML = C.powers.map(p => `
     <span class="pips" aria-label="Level ${p.level} of 5">${[1,2,3,4,5].map(n => `<i class="${n <= p.level ? "on" : ""}"></i>`).join("")}</span>
   </button>`).join("");
 
-$("contactBtns").innerHTML = C.contacts.map(c => `<a class="btn" href="${esc(c.href)}">${esc(c.text)}</a>`).join("");
+$("contactBtns").innerHTML = C.contacts.map(c => `<a class="btn" href="${esc(c.href)}"${/^https?:/.test(c.href) ? ' target="_blank" rel="noopener noreferrer"' : ""}>${esc(c.text)}</a>`).join("");
 
 /* Pixel hero sprite */
 const art = ["....111111..","...11111111.","..1100110011".slice(0,12),"..1100110011".slice(0,12),"..111111111.","..11.1111.11","..111111111.","...1111111..","..11.111.11.",".11..111..11",".1...111...1","....11.11..."];
@@ -835,7 +936,12 @@ document.querySelectorAll(".power").forEach((b, i) => b.addEventListener("click"
       if (x + pw > W - 4) { x = Math.max(4, t.r - pw); y = t.top + 6; }
       return { x: Math.round(x), y: Math.round(y), kind };
     };
-    const list = [beside($("name"), "name")];
+    /* narrow screens: reserve a gap under the name so the pilot stands there instead of covering the text */
+    const narrow = W < 700;
+    $("name").style.marginBottom = narrow ? Math.round(ch + 34) + "px" : "";
+    let nm = beside($("name"), "name");
+    if (narrow) { const t = textEnd($("name")); nm = { x: Math.round(W - pw - 10), y: Math.round(t.bot + ch + 8), kind: "name" }; }
+    const list = [nm];
     const sb = P($("startBtn")); list.push({ x: Math.min(W - pw - 4, Math.round(sb.x + sb.w + 28)), y: sb.y + sb.h - 4, kind: "hero" });
     document.querySelectorAll(".level").forEach((l, i) => { const o = P(l); list.push({ x: Math.round(i % 2 ? o.x + 10 : o.x + o.w - pw - 10), y: o.y + o.h, kind: "level" }); });
     list.push(beside($("powerTitle"), "power"));
@@ -1002,7 +1108,7 @@ document.querySelectorAll(".power").forEach((b, i) => b.addEventListener("click"
     g.beginPath(); g.arc(0, -4, 6.5, 0, 7); g.fill(); g.stroke();
     g.fillStyle = v('--b'); g.beginPath(); g.ellipse(2, -3, 4, 3, 0, 0, 7); g.fill();
     g.restore(); g.restore();
-    g.fillStyle = v('--fg'); g.font = '8px "Press Start 2P",monospace'; g.fillText('COINS ' + got, 8, 16);
+    g.fillStyle = '#f6ecff'; g.font = '8px "Press Start 2P",monospace'; g.fillText('COINS ' + got, 8, 16);
   }
   let vis = true, last = 0, acc = 0;
   new IntersectionObserver(e => { vis = e[0].isIntersecting; }, { threshold: .2 }).observe(cv);
@@ -1077,7 +1183,7 @@ document.querySelectorAll(".power").forEach((b, i) => b.addEventListener("click"
   const v = n => css.getPropertyValue(n).trim();
   const rr = (x, y, w, h, r) => { b.beginPath(); if (b.roundRect) b.roundRect(x, y, w, h, r); else b.rect(x, y, w, h); b.fill(); };
   function draw() {
-    b.fillStyle = v('--bg'); b.fillRect(0, 0, W, H);
+    b.fillStyle = '#0b0422'; b.fillRect(0, 0, W, H);
     b.fillStyle = '#1a0a40'; b.fillRect(40, 0, 240, H);
     b.fillStyle = v('--a'); b.fillRect(36, 0, 4, H); b.fillRect(280, 0, 4, H);
     b.fillStyle = v('--y');
@@ -1099,7 +1205,7 @@ document.querySelectorAll(".power").forEach((b, i) => b.addEventListener("click"
     b.fillStyle = v('--c'); rr(-6, -10, 12, 20, 5);
     b.fillStyle = v('--a'); b.beginPath(); b.arc(0, -7, 6.5, 0, 7); b.fill();
     b.restore();
-    b.fillStyle = v('--fg'); b.font = '8px "Press Start 2P",monospace'; b.fillText('SCORE ' + Math.floor(dist / 10), 8, 16);
+    b.fillStyle = '#f6ecff'; b.font = '8px "Press Start 2P",monospace'; b.fillText('SCORE ' + Math.floor(dist / 10), 8, 16);
   }
 
   new IntersectionObserver(e => { vis = e[0].isIntersecting; }, { threshold: .2 }).observe(cv);
@@ -1217,28 +1323,30 @@ document.querySelectorAll(".rv").forEach((el, i) => {
 
   /* Starfield with parallax, nebula glow and shooting stars (rendered at half res for a chunky pixel look) */
   const cv = document.createElement('canvas'); cv.id = 'sky'; cv.setAttribute('aria-hidden', 'true'); document.body.prepend(cv);
-  const g = cv.getContext('2d'), SC = 2, cols = ['#ffffff', '#ffffff', '#19f4ff', '#ff3df0', '#fff200'];
+  const g = cv.getContext('2d'), SC = 2, cols = ['#ffffff', '#ffffff', '#19f4ff', '#ff3df0', '#fff200'], lcols = ['#5b3fa0', '#5b3fa0', '#0a8aa8', '#d4149f', '#c99a00'];
+  const isL = () => document.documentElement.getAttribute('data-theme') === 'light';
   let W = 0, H = 0, neb = null;
-  const stars = Array.from({ length: 110 }, () => { const z = Math.random(); return { x: Math.random(), y: Math.random(), z, tw: Math.random() * 6.28, sz: z > .86 ? 2 : 1, c: cols[(Math.random() * cols.length) | 0] }; });
+  const stars = Array.from({ length: 110 }, () => { const z = Math.random(); return { x: Math.random(), y: Math.random(), z, tw: Math.random() * 6.28, sz: z > .86 ? 2 : 1, ci: (Math.random() * cols.length) | 0 }; });
   const shots = []; let nextShot = 2500;
   function size() {
     W = Math.ceil(innerWidth / SC); H = Math.ceil(innerHeight / SC); cv.width = W; cv.height = H;
     neb = document.createElement('canvas'); neb.width = W; neb.height = H; const n = neb.getContext('2d');
     for (const [x, y, r, c, a] of [[.2, .3, .5, '255,61,240', .16], [.85, .55, .55, '25,244,255', .12], [.5, .95, .6, '182,255,0', .06]]) {
       const gr = n.createRadialGradient(x * W, y * H, 0, x * W, y * H, r * Math.max(W, H));
-      gr.addColorStop(0, `rgba(${c},${a})`); gr.addColorStop(1, `rgba(${c},0)`); n.fillStyle = gr; n.fillRect(0, 0, W, H);
+      gr.addColorStop(0, `rgba(${c},${isL() ? a * 1.7 : a})`); gr.addColorStop(1, `rgba(${c},0)`); n.fillStyle = gr; n.fillRect(0, 0, W, H);
     }
     const vg = n.createRadialGradient(W / 2, H / 2, Math.min(W, H) * .35, W / 2, H / 2, Math.max(W, H) * .75);
-    vg.addColorStop(0, 'rgba(0,0,0,0)'); vg.addColorStop(1, 'rgba(3,0,12,.55)'); n.fillStyle = vg; n.fillRect(0, 0, W, H);
+    if (isL()) { vg.addColorStop(0, 'rgba(255,244,251,0)'); vg.addColorStop(1, 'rgba(255,244,251,.6)'); } else { vg.addColorStop(0, 'rgba(0,0,0,0)'); vg.addColorStop(1, 'rgba(3,0,12,.55)'); } n.fillStyle = vg; n.fillRect(0, 0, W, H);
   }
   size(); addEventListener('resize', size);
+  window.__skyRebuild = () => { size(); if (reduce) draw(0); };
   function draw(t) {
     g.clearRect(0, 0, W, H); g.drawImage(neb, 0, 0);
-    const sy = scrollY / SC;
+    const sy = scrollY / SC, L = isL();
     for (const s of stars) {
       const f = .04 + .22 * s.z, y = (((s.y * H - sy * f) % H) + H) % H;
       const a = reduce ? .8 : .35 + .65 * (.5 + .5 * Math.sin(t / (500 + s.z * 700) + s.tw));
-      g.globalAlpha = a; g.fillStyle = s.c;
+      g.globalAlpha = a; g.fillStyle = L ? lcols[s.ci] : cols[s.ci];
       const x = (s.x * W) | 0, yy = y | 0;
       g.fillRect(x, yy, s.sz, s.sz);
       if (s.sz > 1 && a > .85) { g.fillRect(x - 1, yy, 1, s.sz); g.fillRect(x + s.sz, yy, 1, s.sz); g.fillRect(x, yy - 1, s.sz, 1); g.fillRect(x, yy + s.sz, s.sz, 1); }
@@ -1247,7 +1355,7 @@ document.querySelectorAll(".rv").forEach((el, i) => {
       if (t > nextShot) { nextShot = t + 3000 + Math.random() * 5000; shots.push({ x: Math.random() * W, y: Math.random() * H * .5, vx: (Math.random() < .5 ? -1 : 1) * (2.2 + Math.random()), vy: 1 + Math.random() * .8, l: 0 }); }
       for (let i = shots.length - 1; i >= 0; i--) {
         const q = shots[i]; q.x += q.vx; q.y += q.vy; q.l++;
-        for (let k = 0; k < 9; k++) { g.globalAlpha = (1 - k / 9) * .9; g.fillStyle = k < 2 ? '#fff' : '#19f4ff'; g.fillRect((q.x - q.vx * k * 1.6) | 0, (q.y - q.vy * k * 1.6) | 0, 2, 2); }
+        for (let k = 0; k < 9; k++) { g.globalAlpha = (1 - k / 9) * .9; g.fillStyle = L ? (k < 2 ? '#d4149f' : '#5b3fa0') : (k < 2 ? '#fff' : '#19f4ff'); g.fillRect((q.x - q.vx * k * 1.6) | 0, (q.y - q.vy * k * 1.6) | 0, 2, 2); }
         if (q.l > 70 || q.x < -20 || q.x > W + 20 || q.y > H + 20) shots.splice(i, 1);
       }
     }
@@ -1265,6 +1373,7 @@ document.querySelectorAll(".rv").forEach((el, i) => {
   if (!reduce) {
     tg.innerHTML = '<span class="sr">' + esc(full) + '</span><span class="tp" aria-hidden="true"></span>';
     const tp = tg.querySelector('.tp'); let n = 0;
+    tp.innerHTML = '<span style="visibility:hidden">' + esc(full) + '</span>';   /* reserve the full height up front so the hero never re-centres while typing */
     const type = () => {
       tp.innerHTML = esc(full.slice(0, n)) + '<span class="caret"><i>▮</i></span><span style="visibility:hidden">' + esc(full.slice(n)) + '</span>';
       if (n++ < full.length) setTimeout(type, 26);
@@ -1328,6 +1437,30 @@ document.querySelectorAll(".rv").forEach((el, i) => {
     if (e.target.closest && e.target.closest('.power')) return;
     FX.burst(e.clientX + scrollX, e.clientY + scrollY, { n: 7, speed: 2.4, life: 420, size: 3 });
   });
+})();
+</script>
+<script>
+/* Light / dark theme toggle (defaults to the device setting, remembers your choice) */
+(() => {
+  const root = document.documentElement, btn = document.getElementById('thm'), meta = document.querySelector('meta[name="theme-color"]');
+  const cur = () => root.getAttribute('data-theme') === 'light' ? 'light' : 'dark';
+  const saved = () => { try { return localStorage.getItem('theme'); } catch (e) { return null; } };
+  const sync = () => {
+    const l = cur() === 'light';
+    btn.textContent = l ? 'DARK' : 'LIGHT';
+    btn.setAttribute('aria-label', l ? 'Switch to dark mode' : 'Switch to light mode');
+    if (meta) meta.setAttribute('content', l ? '#fff4fb' : '#0b0422');
+  };
+  const apply = (t, save) => {
+    root.setAttribute('data-theme', t);
+    if (save) { try { localStorage.setItem('theme', t); } catch (e) {} }
+    sync(); if (window.__skyRebuild) window.__skyRebuild();
+  };
+  btn.addEventListener('click', () => apply(cur() === 'light' ? 'dark' : 'light', true));
+  const mq = matchMedia('(prefers-color-scheme: light)');
+  const onSys = e => { if (!saved()) apply(e.matches ? 'light' : 'dark', false); };
+  if (mq.addEventListener) mq.addEventListener('change', onSys); else if (mq.addListener) mq.addListener(onSys);
+  sync();
 })();
 </script>
 </body>
