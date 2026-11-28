@@ -477,6 +477,19 @@ h2{color:var(--fg);text-shadow:0 0 22px color-mix(in srgb,var(--b) 35%,transpare
 .psrc{display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
 .btn.mini{font-size:10px;padding:12px 14px;box-shadow:4px 4px 0 var(--b)}
 .btn.mini[aria-pressed="true"]{background:var(--c);color:var(--ink);transform:translate(2px,2px);box-shadow:2px 2px 0 var(--fg)}
+
+/* ================= EMAIL POP-UP ================= */
+.mbox{position:fixed;inset:0;z-index:70;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(8,2,24,.72)}
+.mbox[hidden]{display:none}
+.mcard{position:relative;width:min(420px,100%);background:var(--bg);color:var(--fg);border:5px solid var(--fg);box-shadow:8px 8px 0 var(--a);padding:26px 22px 22px;text-align:center;animation:mpop .18s steps(3) 1}
+@keyframes mpop{from{transform:scale(.85);opacity:0}}
+.mcard h3{font-family:var(--font-d);font-size:14px;margin:0 0 16px;color:var(--ct)}
+.maddr{font-size:28px;line-height:1.15;margin:0 0 20px;overflow-wrap:anywhere;user-select:all;-webkit-user-select:all}
+.mact{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.mx{position:absolute;top:-5px;right:-5px;width:40px;height:40px;font-family:var(--font-d);font-size:14px;background:var(--a);color:var(--ink);border:5px solid var(--fg);cursor:pointer;line-height:1}
+.mx:hover,.mx:focus-visible{background:var(--c)}
+@media(max-width:700px){.maddr{font-size:24px}.mcard{padding:26px 16px 20px}}
+@media (prefers-reduced-motion:reduce){.mcard{animation:none}}
 </style>
 </head>
 <body>
@@ -486,6 +499,15 @@ h2{color:var(--fg);text-shadow:0 0 22px color-mix(in srgb,var(--b) 35%,transpare
   <div class="bar" role="progressbar" aria-label="Scroll progress"><i id="prog"></i></div>
   <button id="thm" type="button"></button>
   <button id="snd" class="sw" role="switch" aria-checked="true" aria-label="Sound effects"><span aria-hidden="true">SFX</span><i></i></button>
+</div>
+
+<div class="mbox" id="mailBox" hidden>
+  <div class="mcard" role="dialog" aria-modal="true" aria-labelledby="mailTitle">
+    <button type="button" class="mx" id="mailX" aria-label="Close">✕</button>
+    <h3 id="mailTitle">EMAIL ME</h3>
+    <p class="maddr" id="mailAddr"></p>
+    <div class="mact"><button type="button" class="btn mini" id="mailCopy">COPY</button><a class="btn mini" id="mailOpen" href="#">OPEN MAIL APP</a></div>
+  </div>
 </div>
 
 <main>
@@ -729,7 +751,7 @@ const CONFIG = {
   contactTitle: "CONTINUE?",
   contactSub: "Insert a message to keep the game going.",
   contacts: [
-    { text: "EMAIL ME", href: "mailto:avinotfound404@gmail.com" },
+    { text: "EMAIL ME", href: "mailto:avinotfound404@gmail.com", popup: true },   // popup: true shows the address in a small box
     { text: "GITHUB", href: "https://github.com/notcoolavi" },
     { text: "LINKEDIN", href: "https://www.linkedin.com/in/notcoolavi/" }
   ],
@@ -765,7 +787,7 @@ $("powerList").innerHTML = C.powers.map(p => `
     <span class="pips" aria-label="Level ${p.level} of 5">${[1,2,3,4,5].map(n => `<i class="${n <= p.level ? "on" : ""}"></i>`).join("")}</span>
   </button>`).join("");
 
-$("contactBtns").innerHTML = C.contacts.map(c => `<a class="btn" href="${esc(c.href)}"${/^https?:/.test(c.href) ? ' target="_blank" rel="noopener noreferrer"' : ""}>${esc(c.text)}</a>`).join("");
+$("contactBtns").innerHTML = C.contacts.map(c => `<a class="btn"${c.popup ? ' data-popup="1"' : ""} href="${esc(c.href)}"${/^https?:/.test(c.href) ? ' target="_blank" rel="noopener noreferrer"' : ""}>${esc(c.text)}</a>`).join("");
 
 /* Pixel hero sprite */
 const art = ["....111111..","...11111111.","..1100110011".slice(0,12),"..1100110011".slice(0,12),"..111111111.","..11.1111.11","..111111111.","...1111111..","..11.111.11.",".11..111..11",".1...111...1","....11.11..."];
@@ -815,6 +837,29 @@ else {
   showAvatar();
   (async () => { for (const k of (C.photoOrder || ["github", "linkedin"])) { if (await tryPhoto(k)) return; } $("photoCap").textContent = "PICK A PHOTO SOURCE BELOW"; })();
 }
+
+
+/* Email pop-up: tapping EMAIL ME shows the address in a small box (copy it, or open your mail app) */
+(() => {
+  const box = $("mailBox"), addr = $("mailAddr"), copy = $("mailCopy"), open = $("mailOpen");
+  let from = null;
+  const close = () => { box.hidden = true; if (from) from.focus({ preventScroll: true }); };
+  const show = a => {
+    const mail = a.getAttribute("href").replace(/^mailto:/i, "");
+    from = a; addr.innerHTML = esc(mail).replace("@", "@<wbr>"); open.href = "mailto:" + mail; copy.textContent = "COPY"; box.hidden = false; copy.focus({ preventScroll: true });
+  };
+  document.querySelectorAll("#contactBtns [data-popup]").forEach(a => a.addEventListener("click", e => { e.preventDefault(); show(a); }));
+  $("mailX").addEventListener("click", close);
+  box.addEventListener("click", e => { if (e.target === box) close(); });
+  addEventListener("keydown", e => { if (!box.hidden && e.key === "Escape") close(); });
+  copy.addEventListener("click", async () => {
+    const t = addr.textContent; let ok = false;
+    try { await navigator.clipboard.writeText(t); ok = true; } catch (e) {
+      try { const r = document.createRange(); r.selectNodeContents(addr); const sel = getSelection(); sel.removeAllRanges(); sel.addRange(r); ok = document.execCommand("copy"); } catch (x) {}
+    }
+    copy.textContent = ok ? "COPIED ✓" : "PRESS & HOLD TO COPY";
+  });
+})();
 
 /* Score & progress */
 let bonus = 0;
