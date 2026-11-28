@@ -469,6 +469,14 @@ h2{color:var(--fg);text-shadow:0 0 22px color-mix(in srgb,var(--b) 35%,transpare
   .hnav #startBtn{font-size:13px;padding:18px 10px}
   .btn.stat{box-shadow:4px 4px 0 var(--a)}
 }
+
+/* ================= PHOTO (static, loaded from GitHub / LinkedIn) ================= */
+.pcol{display:grid;justify-items:center;gap:22px}
+.photo{cursor:default}
+.photo:hover{transform:none;box-shadow:8px 8px 0 var(--a)}
+.psrc{display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
+.btn.mini{font-size:10px;padding:12px 14px;box-shadow:4px 4px 0 var(--b)}
+.btn.mini[aria-pressed="true"]{background:var(--c);color:var(--ink);transform:translate(2px,2px);box-shadow:2px 2px 0 var(--fg)}
 </style>
 </head>
 <body>
@@ -513,8 +521,10 @@ h2{color:var(--fg);text-shadow:0 0 22px color-mix(in srgb,var(--b) 35%,transpare
 <section id="about">
   <div class="wrap about">
     <h2 class="rv" id="aboutTitle"></h2>
-    <button class="photo rv" id="photoBtn" type="button" aria-label="Your photo. Tap to choose a picture"><span class="pic" id="photoBox"></span><small id="photoCap"></small></button>
-    <input type="file" accept="image/*" id="photoIn" hidden>
+    <div class="pcol">
+      <div class="photo rv" id="photoBtn"><span class="pic" id="photoBox"></span><small id="photoCap"></small></div>
+      <div class="psrc rv" id="photoSrc" role="group" aria-label="Load my photo from"><button type="button" class="btn mini" data-src="github" aria-pressed="false">GITHUB</button><button type="button" class="btn mini" data-src="linkedin" aria-pressed="false">LINKEDIN</button></div>
+    </div>
     <div class="box rv" id="aboutText"></div>
   </div>
 </section>
@@ -661,7 +671,7 @@ const CONFIG = {
   levelsSub: "Real builds from my GitHub, plus one level still loading.",
   levels: [
     { title: "SymptoSphere", desc: "ML-based disease prediction. Pick your symptoms and an end-to-end pipeline returns the likely conditions.", tags: ["Python", "ML", "Data Analysis"], stars: 3, link: "https://github.com/notcoolavi/SymptoSphere", linkText: "VIEW CODE" },
-    { title: "Nyaya Setu", desc: "A web platform built around clean UI/UX and a responsive, maintainable front-end and back-end architecture.", tags: ["HTML", "CSS", "JavaScript", "Responsive"], stars: 3, link: "https://github.com/notcoolavi/AIAA-Platform", linkText: "VIEW CODE" },
+    { title: "AIAA Platform", desc: "A web platform built around clean UI/UX and a responsive, maintainable front-end architecture.", tags: ["HTML", "CSS", "JavaScript", "Responsive"], stars: 3, link: "https://github.com/notcoolavi/AIAA-Platform", linkText: "VIEW CODE" },
     { title: "Chirp Relay", desc: "A real-time chat app on sockets: instant two-way messaging with event-driven handling and low latency.", tags: ["Sockets", "Networking", "Real-time"], stars: 2, link: "https://github.com/notcoolavi?tab=repositories", linkText: "SEE REPOS" },
     { title: "Player One Portfolio", desc: "This very site: a playable portfolio with a pixel pilot, Cario and Boto GP mini-games. No frameworks.", tags: ["JavaScript", "Canvas", "CSS"], stars: 3, link: "#play", linkText: "PLAY BONUS LEVEL" },
     { title: "Robo Quest", desc: "Next up: a robotics software project mixing control logic and embedded basics.", tags: ["Robotics", "C++", "Embedded"], stars: 0, locked: true }
@@ -681,16 +691,19 @@ const CONFIG = {
   ],
 
   aboutTitle: "PLAYER STATS",
-  photo: "",            // paste an image data URI here to show your photo by default
+  linkedin: "https://www.linkedin.com/in/notcoolavi/",
+  github: "https://github.com/notcoolavi",
+  photoOrder: ["github", "linkedin"],   // which profile is tried first when the page opens (the first one that works is used)
+  photo: "",            // optional: a fixed photo (e.g. "photo.jpg" next to index.html) used instead of the profiles
   photoAlt: "Portrait of Avishouray Raj",
-  photoHint: "TAP TO ADD YOUR PHOTO",
+  photoHint: "LOADING PHOTO...",
   photoCaption: "PLAYER 1",
   about: [
-    "I’m Avishouray, a B.Tech Computer Science student building hands-on experience in full-stack development, applied AI/ML and robotic software engineering.",
+    "I’m Avishouray, a B.Tech Computer Science student (class of 2027) building hands-on experience in full-stack development, applied AI/ML and robotic software engineering.",
     "I work in Python, C, C++, Java, SQL and JavaScript, and I like shipping real things, from web platforms to systems-level code. I also train and evaluate AI models as a freelancer, and I’m always learning through project-driven work."
   ],
   stats: [
-    ["EDUCATION", "B.Tech CSE · GGSIPU ·"],
+    ["EDUCATION", "B.Tech CSE · GGSIPU · CGPA 7.9 / 10"],
     ["SIDE QUEST", "Freelance AI model trainer"],
     ["ACHIEVEMENTS", "★ 2nd place, college hackathon · ★ 2nd prize, All India Open Challenge (roller skating)"],
     ["OFF-DUTY", "Guitar (6-year degree) · Roller skating · Football"]
@@ -762,22 +775,46 @@ $("sprite").innerHTML = art.map((r, y) => [...r].map((c, x) => c === "1" ? `<rec
 $("marq").textContent = C.marquee;
 $("count").textContent = String(C.visitors).padStart(6, "0");
 const setPhoto = (src, hint) => {
-  $("photoBox").innerHTML = `<img src="${src}" alt="${esc(C.photoAlt)}">`;
+  $("photoBox").innerHTML = `<img src="${esc(src)}" alt="${esc(C.photoAlt)}">`;
   $("photoCap").textContent = hint;
 };
-if (C.photo) { setPhoto(C.photo, C.photoCaption); }
-else {
+const showAvatar = () => {
   $("photoBox").innerHTML = `<svg viewBox="0 0 12 12" role="img" aria-label="Placeholder avatar">${$("sprite").innerHTML}</svg>`;
   $("photoCap").textContent = C.photoHint;
+};
+/* Photo: fetched from GitHub (public avatar URL) or LinkedIn (needs the unavatar.io proxy, because LinkedIn blocks direct access).
+   When the page opens the first source in C.photoOrder that works is used; the two buttons let you switch. */
+const profileUser = (url, re) => ((url || "").match(re) || [])[1];
+const ghUser = profileUser(C.github, /github\.com\/([^\/?#]+)/), liUser = profileUser(C.linkedin, /linkedin\.com\/in\/([^\/?#]+)/);
+const PHOTO = {
+  github: ghUser ? `https://github.com/${encodeURIComponent(ghUser)}.png?size=400` : "",
+  linkedin: liUser ? `https://unavatar.io/linkedin/${encodeURIComponent(liUser)}?fallback=false` : ""
+};
+const markSrc = key => document.querySelectorAll("#photoSrc .btn").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.src === key)));
+function tryPhoto(key) {
+  return new Promise(done => {
+    if (!PHOTO[key]) return done(false);
+    const img = new Image(); img.referrerPolicy = "no-referrer";
+    img.onload = () => { setPhoto(img.src, C.photoCaption); markSrc(key); done(true); };
+    img.onerror = () => done(false);
+    img.src = PHOTO[key];
+  });
 }
-$("photoBtn").addEventListener("click", () => $("photoIn").click());
-$("photoIn").addEventListener("change", e => {
-  const f = e.target.files && e.target.files[0];
-  if (!f) return;
-  const r = new FileReader();
-  r.onload = () => setPhoto(r.result, C.photoCaption);
-  r.readAsDataURL(f);
-});
+let photoBusy = false;
+async function pickPhoto(key) {
+  if (photoBusy) return; photoBusy = true;
+  const clr = () => document.querySelectorAll(".toast").forEach(t => t.remove());
+  clr(); toast("FETCHING " + key.toUpperCase() + " PHOTO...");
+  const ok = await tryPhoto(key);
+  photoBusy = false; clr();
+  toast(ok ? "★ PHOTO LOADED FROM " + key.toUpperCase() + " ★" : key.toUpperCase() + " PHOTO NOT AVAILABLE");
+}
+document.querySelectorAll("#photoSrc .btn").forEach(b => b.addEventListener("click", () => pickPhoto(b.dataset.src)));
+if (C.photo) { setPhoto(C.photo, C.photoCaption); $("photoSrc").hidden = true; }
+else {
+  showAvatar();
+  (async () => { for (const k of (C.photoOrder || ["github", "linkedin"])) { if (await tryPhoto(k)) return; } $("photoCap").textContent = "PICK A PHOTO SOURCE BELOW"; })();
+}
 
 /* Score & progress */
 let bonus = 0;
