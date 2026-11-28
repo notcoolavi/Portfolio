@@ -592,7 +592,7 @@ window.FX = (() => {
 
 /* Tiny 8-bit sound effects (ON by default; a visitor's choice is remembered) */
 window.SFX = (() => {
-  let ctx = null, on = (() => { try { return localStorage.getItem('sfx') !== 'off'; } catch (e) { return true; } })(), last = 0;
+  let jetBuf = null, ctx = null, on = (() => { try { return localStorage.getItem('sfx') !== 'off'; } catch (e) { return true; } })(), last = 0;
   const ensure = () => {
     if (!ctx) { try { ctx = new (window.AudioContext || window.webkitAudioContext)(); } catch (e) { ctx = null; } }
     if (ctx && ctx.state === 'suspended') ctx.resume();
@@ -621,7 +621,22 @@ window.SFX = (() => {
     blip() { tone(520, .05, 'square', .04); },
     win() { [523, 659, 784, 1047].forEach((f, i) => tone(f, .16, 'square', .05, 0, i * .11)); },
     boom() { tone(220, .5, 'sawtooth', .08, -190); },
-    warp() { tone(80, 2.4, 'sawtooth', .04, 900); }
+    warp() { tone(80, 2.4, 'sawtooth', .04, 900); },
+    /* jetpack: a filtered noise whoosh with a low rumble underneath, lasting as long as the flight */
+    jet(sec) {
+      if (!on) return; const c = ensure(); if (!c) return;
+      const t = c.currentTime, end = t + sec;
+      if (!jetBuf) { jetBuf = c.createBuffer(1, c.sampleRate * 2, c.sampleRate); const d = jetBuf.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1; }
+      const src = c.createBufferSource(); src.buffer = jetBuf; src.loop = true;
+      const bp = c.createBiquadFilter(); bp.type = 'bandpass'; bp.Q.value = .8;
+      bp.frequency.setValueAtTime(450, t); bp.frequency.exponentialRampToValueAtTime(1500, t + sec * .55); bp.frequency.exponentialRampToValueAtTime(700, end);
+      const g = c.createGain(); g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(.11, t + .12); g.gain.setValueAtTime(.11, Math.max(t + .13, end - .25)); g.gain.exponentialRampToValueAtTime(.0001, end);
+      src.connect(bp); bp.connect(g); g.connect(c.destination); src.start(t); src.stop(end + .05);
+      const o = c.createOscillator(), og = c.createGain(); o.type = 'sawtooth';
+      o.frequency.setValueAtTime(60, t); o.frequency.exponentialRampToValueAtTime(120, t + sec * .6); o.frequency.exponentialRampToValueAtTime(80, end);
+      og.gain.setValueAtTime(.0001, t); og.gain.exponentialRampToValueAtTime(.035, t + .1); og.gain.exponentialRampToValueAtTime(.0001, end);
+      o.connect(og); og.connect(c.destination); o.start(t); o.stop(end + .05);
+    }
   };
   return api;
 })();
@@ -1045,7 +1060,7 @@ document.querySelectorAll(".power").forEach((b, i) => b.addEventListener("click"
           mv = { a, b, nx, t0: now, fly: dir < 0, dur: (dir > 0 ? 650 : 900) * (Math.abs(ti - ci) > 1 ? .6 : 1) };
           if (Math.abs(b.x - a.x) > 4) facing = b.x > a.x ? 1 : -1;
           cr.classList.remove("land");
-          cr.classList.toggle("fly", mv.fly); cr.classList.toggle("hop", !mv.fly); if (!mv.fly) SFX.hop();
+          cr.classList.toggle("fly", mv.fly); cr.classList.toggle("hop", !mv.fly); if (mv.fly) SFX.jet(mv.dur / 1000); else SFX.hop();
           if (inPower(plats[ci].kind) && !inPower(plats[nx].kind)) {
             shroom = null;
             if (big) { big = false; sizeAnim = { t0: now, from: BIG, to: 1 }; }
