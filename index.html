@@ -392,7 +392,7 @@ h2{color:var(--fg);text-shadow:0 0 22px color-mix(in srgb,var(--b) 35%,transpare
   .wrap{padding:0 16px}
   section{padding:52px 0}
   .hero{padding:84px 0 64px}
-  .hero p{font-size:24px;max-width:100%;margin:22px 0 28px}
+  .hero p{font-size:24px;max-width:calc(100vw - 32px);margin:22px 0 28px}
   .hero small{font-size:9px;line-height:1.6}
   .marq{font-size:9px}
   .sub{font-size:23px}
@@ -936,20 +936,39 @@ document.querySelectorAll(".power").forEach((b, i) => b.addEventListener("click"
       if (x + pw > W - 4) { x = Math.max(4, t.r - pw); y = t.top + 6; }
       return { x: Math.round(x), y: Math.round(y), kind };
     };
-    /* narrow screens: reserve a gap under the name so the pilot stands there instead of covering the text */
-    const narrow = W < 700;
-    $("name").style.marginBottom = narrow ? Math.round(ch + 34) + "px" : "";
+    /* PHONES: every platform gets its own empty strip of page, so the pilot never stands on top of text.
+       The spacing is applied first, then everything is measured, so the numbers are always up to date. */
+    const narrow = W < 700, BIGH = Math.round(ch * 1.6);
+    const levelEls = document.querySelectorAll(".level"), tabsEl = document.querySelector(".tabs"), padEl = document.querySelector(".pad");
+    const setM = (el, side, v) => { el.style[side] = v == null ? "" : Math.round(v) + "px"; };
+    setM($("name"), "marginBottom", narrow ? ch + 34 : null);
+    setM($("tagline"), "marginBottom", narrow ? Math.max(28, ch - $("startBtn").offsetHeight + 14) : null);
+    $("levelList").style.rowGap = narrow ? "0px" : "";
+    levelEls.forEach(l => setM(l, "marginBottom", narrow ? ch + 44 : null));
+    setM($("powerList"), "marginBottom", narrow ? BIGH + 46 : null);
+    setM(tabsEl, "marginTop", narrow ? ch + 22 : null);
+    setM(padEl, "marginBottom", narrow ? ch + 48 : null);
+    setM($("contactBtns"), "marginTop", narrow ? ch + 112 : null);
+
     let nm = beside($("name"), "name");
     if (narrow) { const t = textEnd($("name")); nm = { x: Math.round(W - pw - 10), y: Math.round(t.bot + ch + 8), kind: "name" }; }
     const list = [nm];
     const sb = P($("startBtn")); list.push({ x: Math.min(W - pw - 4, Math.round(sb.x + sb.w + 28)), y: sb.y + sb.h - 4, kind: "hero" });
-    document.querySelectorAll(".level").forEach((l, i) => { const o = P(l); list.push({ x: Math.round(i % 2 ? o.x + 10 : o.x + o.w - pw - 10), y: o.y + o.h, kind: "level" }); });
-    list.push(beside($("powerTitle"), "power"));
-    const pu = P($("powerups")); list.push({ x: W - pw - 8, y: pu.y + pu.h, kind: "power2" });
+    levelEls.forEach((l, i) => {
+      const o = P(l), x = Math.round(i % 2 ? o.x + 10 : o.x + o.w - pw - 10);
+      list.push({ x, y: narrow ? Math.round(o.y + o.h + ch + 12) : o.y + o.h, kind: "level" });
+    });
+    if (narrow) { const t = textEnd($("powerTitle")); list.push({ x: 10, y: Math.round(t.top - 30), kind: "power" }); }
+    else list.push(beside($("powerTitle"), "power"));
+    if (narrow) { const g = P($("powerList")); list.push({ x: W - pw - 8, y: Math.round(g.y + g.h + BIGH + 10), kind: "power2" }); }
+    else { const pu = P($("powerups")); list.push({ x: W - pw - 8, y: pu.y + pu.h, kind: "power2" }); }
     const pic = P($("photoBox")); list.push({ x: Math.round(pic.x + (pic.w - pw) / 2), y: pic.y + pic.h - 6, kind: "photo", ghost: true });
-    const tb = P(document.querySelector(".tabs")); list.push({ x: Math.min(W - pw - 4, Math.round(tb.x + tb.w - pw * 0.25)), y: tb.y - 24, kind: "play" });
-    const pg = P($("play")); const pd = P(document.querySelector(".pad")); list.push({ x: Math.round(pd.x), y: pg.y + pg.h, kind: "play2" });
-    const em = P(document.querySelector("#contactBtns .btn")); list.push({ x: Math.max(4, Math.round(em.x - pw - 10)), y: em.y + em.h, kind: "contact" });
+    const tb = P(tabsEl); list.push({ x: Math.min(W - pw - 4, Math.round(tb.x + tb.w - pw * 0.25)), y: narrow ? tb.y - 16 : tb.y - 24, kind: "play" });
+    const pg = P($("play")); const pd = P(padEl);
+    list.push({ x: Math.round(pd.x), y: narrow ? Math.round(pd.y + pd.h + ch + 10) : pg.y + pg.h, kind: "play2" });
+    const em = P(document.querySelector("#contactBtns .btn"));
+    list.push(narrow ? { x: Math.round((W - pw) / 2), y: Math.round(em.y - 18), kind: "contact" }
+                     : { x: Math.max(4, Math.round(em.x - pw - 10)), y: em.y + em.h, kind: "contact" });
     list.sort((m, n) => m.y - n.y);
     plats = list;
     plats.forEach(pl => {
