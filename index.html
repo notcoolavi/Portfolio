@@ -477,7 +477,7 @@ h2{color:var(--fg);text-shadow:0 0 22px color-mix(in srgb,var(--b) 35%,transpare
   <span id="hudScore">SCORE 000000</span>
   <div class="bar" role="progressbar" aria-label="Scroll progress"><i id="prog"></i></div>
   <button id="thm" type="button"></button>
-  <button id="snd" class="sw" role="switch" aria-checked="false" aria-label="Sound effects"><span aria-hidden="true">SFX</span><i></i></button>
+  <button id="snd" class="sw" role="switch" aria-checked="true" aria-label="Sound effects"><span aria-hidden="true">SFX</span><i></i></button>
 </div>
 
 <main>
@@ -590,9 +590,9 @@ window.FX = (() => {
   return { burst, confetti, PAL };
 })();
 
-/* Tiny 8-bit sound effects (off until the SFX switch is turned on) */
+/* Tiny 8-bit sound effects (ON by default; a visitor's choice is remembered) */
 window.SFX = (() => {
-  let ctx = null, on = false, last = 0;
+  let ctx = null, on = (() => { try { return localStorage.getItem('sfx') !== 'off'; } catch (e) { return true; } })(), last = 0;
   const ensure = () => {
     if (!ctx) { try { ctx = new (window.AudioContext || window.webkitAudioContext)(); } catch (e) { ctx = null; } }
     if (ctx && ctx.state === 'suspended') ctx.resume();
@@ -609,7 +609,8 @@ window.SFX = (() => {
   }
   const api = {
     get on() { return on; },
-    set(v) { on = v; if (v) { ensure(); api.coin(true); } },
+    set(v) { on = v; try { localStorage.setItem('sfx', v ? 'on' : 'off'); } catch (e) {} if (v) { ensure(); api.coin(true); } },
+    unlock() { if (on) ensure(); },
     coin(force) { if (!force && !gate(50)) return; tone(988, .08, 'square', .05); tone(1319, .18, 'square', .05, 0, .08); },
     power() { if (!gate(80)) return; [392, 523, 659, 784].forEach((f, i) => tone(f, .1, 'square', .045, 0, i * .06)); },
     jump() { if (!gate(80)) return; tone(260, .18, 'square', .05, 380); },
@@ -1421,6 +1422,9 @@ document.querySelectorAll(".rv").forEach((el, i) => {
 
   /* Sound switch */
   const snd = $('snd');
+  snd.setAttribute('aria-checked', String(SFX.on));   /* reflect the saved / default state */
+  /* browsers keep audio muted until the first tap, key press or click, so unlock it on that first gesture */
+  ['pointerdown', 'touchend', 'keydown', 'click'].forEach(ev => addEventListener(ev, () => SFX.unlock(), { once: true, passive: true }));
   snd.addEventListener('click', () => { const v = snd.getAttribute('aria-checked') !== 'true'; snd.setAttribute('aria-checked', String(v)); SFX.set(v); });
 
   /* Typed tagline (layout never shifts: the untyped rest stays invisible but still takes space) */
