@@ -453,6 +453,22 @@ h2{color:var(--fg);text-shadow:0 0 22px color-mix(in srgb,var(--b) 35%,transpare
 :root[data-theme="light"] .cglow{mix-blend-mode:multiply;opacity:.35!important}
 :root[data-theme="light"] .over{background:color-mix(in srgb,var(--bg) 82%,transparent)}
 :root[data-theme="light"] .photo .pic{background:var(--b)}
+
+/* ================= HERO NAV + NAME FIX ================= */
+.hero .wrap{width:100%;min-width:0}
+.marq{max-width:100%}
+.hnav{display:flex;flex-wrap:wrap;gap:16px 12px;align-items:center}
+.hnav .btn{white-space:nowrap;text-align:center;font-size:12px;padding:16px 14px}
+.btn.stat{background:var(--c);color:var(--ink);border-color:var(--fg);box-shadow:6px 6px 0 var(--a)}
+.btn.stat:hover,.btn.stat:focus-visible{background:var(--b);color:var(--ink);box-shadow:3px 3px 0 var(--a)}
+@media(max-width:700px){
+  .hero h1{font-size:max(15px,calc((100vw - 32px) / 15))}
+  .hnav{display:grid;grid-template-columns:1fr 1fr;gap:14px 12px}
+  .hnav #startBtn{grid-column:1 / -1}
+  .hnav .btn{font-size:10px;padding:15px 6px;white-space:normal;line-height:1.5;box-shadow:4px 4px 0 var(--b)}
+  .hnav #startBtn{font-size:13px;padding:18px 10px}
+  .btn.stat{box-shadow:4px 4px 0 var(--a)}
+}
 </style>
 </head>
 <body>
@@ -473,7 +489,7 @@ h2{color:var(--fg);text-shadow:0 0 22px color-mix(in srgb,var(--b) 35%,transpare
     <small id="kicker"></small>
     <h1 id="name"></h1>
     <p id="tagline"></p>
-    <a class="btn" id="startBtn" href="#levels"><span class="blink">▶</span> <span id="startText"></span></a>
+    <nav class="hnav" id="hnav" aria-label="Jump to a section"><a class="btn" id="startBtn" href="#play"><span class="blink">▶</span> <span id="startText"></span></a></nav>
   </div>
   <div class="cue" aria-hidden="true">SCROLL ▼</div>
 </section>
@@ -615,7 +631,13 @@ const CONFIG = {
   kicker: "PLAYER 1 READY · NEW DELHI, IN",
   name: "AVISHOURAY RAJ",
   tagline: "Full-stack dev, applied AI/ML and robotic software engineering.",
-  startText: "PRESS START",
+  startText: "PLAY GAMES",
+  nav: [
+    { text: "SELECT LEVEL", href: "#levels" },
+    { text: "PLAYER STATS", href: "#about", stat: true },
+    { text: "POWER-UPS", href: "#powerups" },
+    { text: "CONTINUE", href: "#contact" }
+  ],
   marquee: "★ B.TECH CSE · CLASS OF 2027 ★ FULL-STACK ★ APPLIED AI/ML ★ ROBOTIC SOFTWARE ★ NOW ACCEPTING NEW QUESTS ★",
   visitors: 1337,
 
@@ -625,7 +647,7 @@ const CONFIG = {
     { title: "SymptoSphere", desc: "ML-based disease prediction. Pick your symptoms and an end-to-end pipeline returns the likely conditions.", tags: ["Python", "ML", "Data Analysis"], stars: 3, link: "https://github.com/notcoolavi/SymptoSphere", linkText: "VIEW CODE" },
     { title: "AIAA Platform", desc: "A web platform built around clean UI/UX and a responsive, maintainable front-end architecture.", tags: ["HTML", "CSS", "JavaScript", "Responsive"], stars: 3, link: "https://github.com/notcoolavi/AIAA-Platform", linkText: "VIEW CODE" },
     { title: "Chirp Relay", desc: "A real-time chat app on sockets: instant two-way messaging with event-driven handling and low latency.", tags: ["Sockets", "Networking", "Real-time"], stars: 2, link: "https://github.com/notcoolavi?tab=repositories", linkText: "SEE REPOS" },
-    { title: "Player One Portfolio", desc: "This very site: a playable portfolio with a pixel pilot, a platformer and a bike game. No frameworks.", tags: ["JavaScript", "Canvas", "CSS"], stars: 3, link: "#play", linkText: "PLAY BONUS LEVEL" },
+    { title: "Player One Portfolio", desc: "This very site: a playable portfolio with a pixel pilot, Cario and Boto GP mini-games. No frameworks.", tags: ["JavaScript", "Canvas", "CSS"], stars: 3, link: "#play", linkText: "PLAY BONUS LEVEL" },
     { title: "Robo Quest", desc: "Next up: a robotics software project mixing control logic and embedded basics.", tags: ["Robotics", "C++", "Embedded"], stars: 0, locked: true }
   ],
 
@@ -665,8 +687,8 @@ const CONFIG = {
   playStart: "▶ PLAY",
   playAgain: "PLAY AGAIN",
   playWin: "LEVEL CLEAR!",
-  tabA: "PLATFORMER",
-  tabB: "BIKE RUSH",
+  tabA: "CARIO",
+  tabB: "BOTO GP",
   bikeIntro: "DODGE THE TRAFFIC",
   bikeHint: "Tap the left or right side of the road, press the arrows, or use A and D to change lane.",
   bikeOver: "CRASH!",
@@ -691,6 +713,8 @@ const $ = id => document.getElementById(id);
 const C = CONFIG;
 const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 
+/* hero navigation buttons (PLAY GAMES is the first one, the rest come from CONFIG.nav) */
+$("hnav").insertAdjacentHTML("beforeend", (C.nav || []).map(n => `<a class="btn${n.stat ? " stat" : ""}" href="${esc(n.href)}">${esc(n.text)}</a>`).join(""));
 ["kicker","name","tagline","startText","levelsTitle","levelsSub","powerTitle","powerSub","aboutTitle","contactTitle","contactSub","footer"]
   .forEach(k => $(k).textContent = C[k]);
 $("aboutText").innerHTML = C.about.map(t => `<p>${esc(t)}</p>`).join("") + `<dl class="stats">${C.stats.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join("")}</dl>`;
@@ -942,7 +966,12 @@ document.querySelectorAll(".power").forEach((b, i) => b.addEventListener("click"
     const levelEls = document.querySelectorAll(".level"), tabsEl = document.querySelector(".tabs"), padEl = document.querySelector(".pad");
     const setM = (el, side, v) => { el.style[side] = v == null ? "" : Math.round(v) + "px"; };
     setM($("name"), "marginBottom", narrow ? ch + 34 : null);
-    setM($("tagline"), "marginBottom", narrow ? Math.max(28, ch - $("startBtn").offsetHeight + 14) : null);
+    /* hero buttons: there is room beside the last button only on wide screens; otherwise the pilot gets a gap under the buttons */
+    const navEl = $("hnav"), lb0 = P(navEl.lastElementChild), sb0 = P($("startBtn"));
+    const oneRow = Math.abs(lb0.y - sb0.y) < 4, stack = !(oneRow && lb0.x + lb0.w + 28 + pw <= W - 4);
+    setM(navEl, "marginBottom", null); setM($("levelsTitle"), "marginTop", null);
+    setM($("tagline"), "marginBottom", null);
+    if (stack) { setM(navEl, "marginBottom", ch + 36); setM($("levelsTitle"), "marginTop", null); }
     $("levelList").style.rowGap = narrow ? "0px" : "";
     levelEls.forEach(l => setM(l, "marginBottom", narrow ? ch + 44 : null));
     setM($("powerList"), "marginBottom", narrow ? BIGH + 46 : null);
@@ -953,7 +982,14 @@ document.querySelectorAll(".power").forEach((b, i) => b.addEventListener("click"
     let nm = beside($("name"), "name");
     if (narrow) { const t = textEnd($("name")); nm = { x: Math.round(W - pw - 10), y: Math.round(t.bot + ch + 8), kind: "name" }; }
     const list = [nm];
-    const sb = P($("startBtn")); list.push({ x: Math.min(W - pw - 4, Math.round(sb.x + sb.w + 28)), y: sb.y + sb.h - 4, kind: "hero" });
+    const lastBtn = P(navEl.lastElementChild), nv = P(navEl);
+    if (stack) {
+      list.push({ x: 10, y: Math.round(nv.y + nv.h + ch + 12), kind: "hero" });                 /* under the buttons, left */
+      const lt = textEnd($("levelsTitle")); list.push({ x: Math.round(W - pw - 10), y: Math.round(lt.top - 30), kind: "select" });   /* above SELECT LEVEL, right */
+    } else {
+      list.push({ x: Math.min(W - pw - 4, Math.round(lastBtn.x + lastBtn.w + 28)), y: lastBtn.y + lastBtn.h - 4, kind: "hero" });
+      list.push(beside($("levelsTitle"), "select"));                                              /* beside SELECT LEVEL */
+    }
     levelEls.forEach((l, i) => {
       const o = P(l), x = Math.round(i % 2 ? o.x + 10 : o.x + o.w - pw - 10);
       list.push({ x, y: narrow ? Math.round(o.y + o.h + ch + 12) : o.y + o.h, kind: "level" });
